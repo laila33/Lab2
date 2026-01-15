@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>Task2</title>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    #sidebar {
+      position: fixed;
+      top: 0;
+      left: -250px; 
+      width: 250px;
+      height: 100vh;
+      background: #e0e0e0;
+      border-right: 1px solid #bbb;
+      padding-top: 40px;
+      box-sizing: border-box;
+    }
+
+    .menu-item {
+      display: block;
+      padding: 15px 20px;
+      border-bottom: 1px solid #ccc;
+      text-decoration: none;
+      color: #333;
+      cursor: pointer;
+    }
+
+    .menu-item:hover {
+      background: #d4d4d4;
+    }
+
+    #openBtn {
+      margin: 20px;
+      padding: 10px 15px;
+    }
+
+    #closeBtn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: red;
+      color: white;
+      border: none;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+
+    #content {
+      padding: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="openBtn">Open Sidebar</button>
+
+  <div id="sidebar">
+    <button id="closeBtn">×</button>
+    <div id="sidebarContent"></div>
+  </div>
+
+  <div id="ajaxData" style="display:none">
+    <a class="menu-item">Home</a>
+    <a class="menu-item">About</a>
+    <a class="menu-item">Services</a>
+    <a class="menu-item">Contact</a>
+  </div>
+
+  <script>
+    $("#openBtn").on("click", function () {
+      $("#sidebarContent").html($("#ajaxData").html());
+      $("#sidebar").animate({ left: "0" }, 400);
+    });
+
+    $("#closeBtn").on("click", function () {
+      $("#sidebar").animate({ left: "-250px" }, 400);
+    });
+
+    $(document).on("click", ".menu-item", function () {
+      $(".menu-item").css("background", "");
+      $(this).css("background", "#c0c0c0");
+    });
+  </script>
+
+</body>
+</html>
